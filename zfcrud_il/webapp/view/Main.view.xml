@@ -1,0 +1,57 @@
+<mvc:View controllerName="zfcrudil.zfcrudil.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="idPage" title="{i18n>title}">
+        <content >
+            <Table id="idSalesHeaderSetTable" items="{/salesHeaderSet}" 
+            contextualWidth="Auto" 
+            busyIndicatorDelay="1">
+            <headerToolbar>
+                <Toolbar id="idToolbar">
+                    <Button
+                        id="idAddSalesOrderButton"
+                        text="Add Sales Order"
+                        textDirection="Inherit"
+                        type="Accept"
+                        width=""
+                        icon="sap-icon://add"
+                        press=".onAdd_openSalesOrderDialog"
+                        class = "sapUiSmallMargin"
+                    >
+                        
+                    </Button>
+                </Toolbar>
+            </headerToolbar>
+                <columns>
+                    <Column id="idSalesDocColumn" width="8em">
+                        <Text id="idSalesDocumentNoText" text="Sales Document No" />
+                    </Column>
+                    <Column id="idCreatedByColumn" width="12em">
+                        <Text id="idCreatedByText" text="Created By" />
+                    </Column>
+                    <Column id="idDateColumn" width="20em">
+                        <Text id="idDateText" text="Date" />
+                    </Column>
+                    <Column id="idDocCategoryColumn" width="8em">
+                        <Text id="idDocumentCategoryText" text="Document Category" />
+                    </Column>
+                    <Column id="idDocTypeColumn" width="8em">
+                        <Text id="idDocumentTypeText" text="Document Type" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="idColumnListItem" vAlign="Middle">
+                        <cells>
+                            <Text id="idDocNumberText" text="{DocNumber}" />
+                            <Text id="idCreatedByValueText" text="{CreatedBy}" />
+                            <Text id="idDocDateText" text="{path: 'DocDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'short'}}" />
+                            <Text id="idSdDocCatText" text="{SdDocCat}" />
+                            <Text id="idDocTypeText" text="{DocType}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+
+    </Page>
+</mvc:View>
